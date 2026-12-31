@@ -8,8 +8,8 @@ This file provides guidance to Claude Code when working in this repository.
 wells, springs, and velocity clamping. Pure, framework-agnostic functions built on
 [`@tastic/core`](https://github.com/jayrdeaton/react-native-game-core)'s `Vec2` - no React or React
 Native dependency, so they're callable equally from a plain JS game loop or from inside a Reanimated
-worklet (every exported function carries a `'worklet'` directive for that reason; the six that
-didn't, the collision checks, `applyGravityWells` and `computeGoalWedges`, got one on 2026-11-17).
+worklet (every exported function carries a `'worklet'` directive for that reason; the
+collision checks and `applyGravityWells` got theirs on 2026-11-17).
 
 Part of the `@tastic` package ecosystem. Sibling package: `@tastic/core`
 (`../React-Native-Game-Core`). Published at https://www.npmjs.com/package/@tastic/physics.
@@ -21,7 +21,7 @@ npm run lint         # ESLint
 npm run fix          # ESLint --fix
 npm run build        # tsup, outputs CJS + ESM + types to dist/
 npm run build:watch  # tsup --watch
-npm test             # Jest (51 tests, coverage on by default)
+npm test             # Jest (60 tests, coverage on by default)
 npm run test:watch   # Jest in watch mode
 npm run typecheck    # TypeScript type check (tsc --noEmit)
 npm run verify       # lint + test + typecheck + build, in that order
@@ -102,7 +102,7 @@ From `src/index.ts`:
   "browser" export condition would otherwise resolve `@tastic/core` to its untranspiled
   `src/index.ts` instead of the built `dist/index.js` - this override is load-bearing, not
   decorative (removing it breaks 4 of 6 suites with a "Must use import to load ES Module" error)
-- 51 tests across 6 suites, one per source module
+- 60 tests across 6 suites, one per source module
 - Coverage (measured 2026-08-30): **100 / 96.15 / 100 / 100** (statements/branches/functions/lines),
   against the shared preset's 70% floor on all four metrics - no local `coverageThreshold` override.
   The only branch gap is in `collision.ts` (lines 30, 41): the `dist < 0.001` exact-overlap fallback in

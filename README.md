@@ -61,11 +61,6 @@ outer corners that runs its own flat-wall checks:
   a point. Use `damping = 2*sqrt(stiffness)` for critical damping (settles without overshoot).
 - `clampSpeed(velocity, maxSpeed)`: caps a velocity's magnitude without changing its direction.
 
-**Goal wedges** (`computeGoalWedges(count, baseAngle)`) - splits a goal crease's half circle (180
-degrees) into `count` equal wedges, one per point needed to win, as `{ startAngle, sweepAngle }` in
-degrees starting at `baseAngle`, tiling the arc with no gaps. Fill one per point scored for a
-win-progress ring; `@tastic/sprites/hockey`'s `ScoreWedges` draws them.
-
 ## Install
 
 ```bash
